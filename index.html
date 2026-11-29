@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Día del Ingeniero Civil! | Proyecto: Nuestro Futuro</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografías técnicas (Space Mono / JetBrains Mono) y elegantes (Plus Jakarta Sans / Playfair Display) -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons para iconografía limpia -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti para la celebración interactiva -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           ESTILOS PERSONALIZADOS Y TEMÁTICA BLUEPRINT (PLANO ARQUITECTÓNICO)
+           ========================================================================== */
+        :root {
+            --blueprint-bg: #07192f;
+            --blueprint-dark: #04101f;
+            --blueprint-line: rgba(56, 189, 248, 0.14);
+            --blueprint-line-strong: rgba(56, 189, 248, 0.28);
+            --safety-yellow: #f59e0b;
+            --safety-amber: #fbbf24;
+            --cyan-glow: #38bdf8;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--blueprint-bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+            /* Cuadrícula estilo plano de ingeniería civil */
+            background-image: 
+                linear-gradient(to right, var(--blueprint-line-strong) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--blueprint-line-strong) 1px, transparent 1px),
+                linear-gradient(to right, var(--blueprint-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--blueprint-line) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .font-serif-romantic {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Regla graduada superior decorativa */
+        .ruler-top {
+            height: 24px;
+            background-color: rgba(4, 16, 31, 0.9);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            background-image: repeating-linear-gradient(
+                to right,
+                rgba(56, 189, 248, 0.5) 0px,
+                rgba(56, 189, 248, 0.5) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+        }
+
+        /* Tarjetas estilo plano técnico con esquinas marcadas */
+        .blueprint-card {
+            background: rgba(10, 30, 56, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(2, 8, 20, 0.7);
+            position: relative;
+        }
+
+        /* Marcas de cruce de plano en las esquinas */
+        .corner-marks::before,
+        .corner-marks::after {
+            content: '+';
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--safety-amber);
+            font-size: 14px;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .corner-marks::before { top: 6px; left: 8px; }
+        .corner-marks::after { bottom: 6px; right: 8px; }
+
+        /* Animación sutil flotante para el casco de ingeniero */
+        @keyframes floatHelmet {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-helmet {
+            animation: floatHelmet 4s ease-in-out infinite;
+        }
+
+        /* Línea de cota técnica (dimension line) */
+        .dimension-line {
+            display: flex;
+            align-items: center;
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+        }
+        .dimension-line::before,
+        .dimension-line::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(56, 189, 248, 0.4);
+        }
+        .dimension-line span {
+            padding: 0 12px;
+        }
+
+        /* Efecto de brillo dorado en botón principal */
+        .btn-safety {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-safety:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.65);
+        }
+        .btn-safety:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Personalización de scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04101f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Regla técnica superior fija -->
+    <div class="ruler-top w-full sticky top-0 z-40 flex items-center justify-between px-4 text-[10px] font-mono-tech text-white select-none">
+        <span>ESTEFANI, BRIANA Y RENE // AMOR INFINITO // HERMOSA FAMILIA</span>
+        <span class="hidden sm:inline">COORDENADAS: EN TU CORAZÓN Y EN LA VIDA DE LOS DOS BRIANNA Y ESTEFANI</span>
+        <span>PROYECTO N° 001- HERMOSA FAMILIA</span>
+    </div>
+
+    <!-- Barra de herramientas discreta para personalizar fotos y video al instante -->
+    <div class="bg-slate-950/80 border-b border-sky-500/20 px-4 py-2.5 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs font-mono-tech text-sky-300">
+                <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+                <span>ESTA FAMILIA ES EL MEJOR REGALO QUE LA VIDA NOS HA DADO</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Botón para editar nombres -->
+                <button onclick="abrirModalNombres()" class="px-3 py-1.5 rounded-lg bg-sky-900/50 hover:bg-sky-800/70 border border-sky-400/30 text-xs font-medium text-sky-100 flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Nombres</span>
+                </button>
+
+                <!-- Input oculto para subir Video -->
+                <label class="px-3 py-1.5 rounded-lg bg-sky-900/50 hover:bg-sky-800/70 border border-sky-400/30 text-xs font-medium text-sky-100 flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="video" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Cargar Video</span>
+                    <input type="file" id="inputVideo" accept="video/*" class="hidden" onchange="cargarVideoLocal(event)">
+                </label>
+
+                <!-- Input oculto para subir Fotos (múltiples) -->
+                <label class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-medium text-amber-200 flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Agregar Fotos</span>
+                    <input type="file" id="inputFotos" accept="image/*" multiple class="hidden" onchange="cargarFotosLocales(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         SECCIÓN PRINCIPAL (HERO BLUEPRINT)
+         ========================================================================== -->
+    <header class="relative pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full text-center">
+        <!-- Etiqueta técnica superior -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-950/90 border border-sky-400/40 text-sky-300 font-mono-tech text-xs mb-6 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span>EXPEDIENTE TÉCNICO: NUESTRA HISTORIA</span>
+        </div>
+
+        <!-- Ilustración SVG de Casco de Ingeniero Civil + Corazón -->
+        <div class="flex justify-center mb-6">
+            <div class="relative animate-helmet p-4 rounded-2xl bg-sky-900/30 border border-sky-400/30 shadow-2xl">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Resplandor -->
+                    <circle cx="60" cy="60" r="50" fill="url(#glowHelmet)" opacity="0.35"/>
+                    <!-- Casco de seguridad amarillo -->
+                    <path d="M22 72C22 47.6995 39.0132 28 60 28C80.9868 28 98 47.6995 98 72H22Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <!-- Cresta central del casco -->
+                    <path d="M52 28.5V62H68V28.5" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+                    <!-- Visera del casco -->
+                    <path d="M14 72C14 69.7909 15.7909 68 18 68H102C104.209 68 106 69.7909 106 72V75C106 77.2091 104.209 79 102 79H18C15.7909 79 14 77.2091 14 75V72Z" fill="#FFFFFF" stroke="#FEF3C7" stroke-width="2"/>
+                    <!-- Corazón técnico en el frente del casco -->
+                    <path d="M60 56C60 56 49 49.2 49 42.5C49 39.2 51.6 36.8 54.8 36.8C56.8 36.8 58.7 37.8 60 39.4C61.3 37.8 63.2 36.8 65.2 36.8C68.4 36.8 71 39.2 71 42.5C71 49.2 60 56 60 56Z" fill="#EF4444" stroke="#FFF" stroke-width="1.5"/>
+                    <!-- Líneas de plano decorativas -->
+                    <line x1="10" y1="92" x2="110" y2="92" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <text x="60" y="106" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" letter-spacing="1.5">ING. CIVIL</text>
+                    <defs>
+                        <radialGradient id="glowHelmet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) rotate(90) scale(50)">
+                            <stop stop-color="#F59E0B"/>
+                            <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+            <span class="block text-white drop-shadow-md">¡Feliz Día del</span>
+            <span class="block bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent mt-1">
+                Ingeniero Civil!
+            </span>
+        </h1>
+
+        <!-- Dedicatoria personalizada -->
+        <p class="text-lg sm:text-xl text-sky-200 max-w-2xl mx-auto font-light leading-relaxed mb-8">
+            Para <span id="displayNombrePareja" class="font-bold text-amber-300 border-b border-dashed border-amber-400/60 pb-0.5">Estefani</span>: 
+            gracias por diseñar, calcular y construir a mi lado los cimientos más sólidos de nuestra vida juntos.
+        </p>
+
+        <!-- Botón Interactivo de Celebración -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="lanzarCelebracion()" class="btn-safety px-8 py-4 rounded-xl text-slate-950 font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span>¡Celebrar al Mejor Ingeniero!</span>
+            </button>
+            <a href="#cosi-vi1.mp4" class="px-6 py-4 rounded-xl bg-sky-950/80 hover:bg-sky-900/90 border border-sky-400/40 text-sky-200 font-medium text-sm sm:text-base flex items-center gap-2 transition">
+                <i data-lucide="play-circle" class="w-5 h-5 text-amber-400"></i>
+                <span>Ver Video Sorpresa</span>
+            </a>
+        </div>
+
+        <!-- Cota arquitectónica divisoria -->
+        <div class="dimension-line max-w-3xl mx-auto mt-14">
+            <span>|&lt;--- 100% AMOR &amp; RESISTENCIA ESTRUCTURAL ---&gt;|</span>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         CONTENIDO PRINCIPAL
+         ========================================================================== -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-16 pb-20">
+
+        <!-- 1. SECCIÓN DE VIDEO ESPECIAL -->
+        <section id="seccion-video" class="blueprint-card corner-marks rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-sky-500/20 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 text-amber-400 font-mono-tech text-xs uppercase tracking-wider mb-1">
+                        <i data-lucide="film" class="w-4 h-4"></i>
+                        <span>PLANO 01 // PROYECCIÓN AUDIOVISUAL</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Un Mensaje Especial Para Ti</h2>
+                </div>
+                <label class="px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition self-start sm:self-auto">
+                    <i data-lucide="upload" class="w-4 h-4 text-amber-400"></i>
+                    <span>Seleccionar Video desde tu dispositivo</span>
+                    <input type="file" accept="video/*" class="hidden" onchange="cargarVideoLocal(event)">
+                </label>
+            </div>
+
+            <!-- Contenedor del Reproductor de Video -->
+            <div class="relative rounded-xl overflow-hidden bg-slate-950 border-2 border-sky-400/30 shadow-2xl aspect-video flex items-center justify-center group">
+                <!-- 
+                    NOTA PARA PERSONALIZAR EN EL CÓDIGO:
+                    Si deseas poner un video fijo por defecto, reemplaza el atributo 'src' de la etiqueta <video>
+                    por la ruta de tu archivo (ejemplo: src="mi_video.mp4") y quita la clase 'hidden'.
+                -->
+                <video  src="vi1.mp4" controls class="w-full h-full object-contain>
+                    Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+
+                <!-- Pantalla de bienvenida / Placeholder interactivo cuando aún no se carga un video -->
+                <div id="videoPlaceholder" class="text-center p-6 sm:p-10 max-w-lg mx-auto flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center mb-4 text-amber-400">
+                        <i data-lucide="clapperboard" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Aquí va nuestro video especial</h3>
+                    <p class="text-sm text-sky-200/80 mb-6 leading-relaxed">
+                        Haz clic en el botón de abajo para cargar el video sorpresa desde tu celular o computadora y reproducirlo en pantalla completa.
+                    </p>
+                    <label class="btn-safety px-6 py-3 rounded-xl text-slate-950 font-bold text-sm flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="folder-open" class="w-4 h-4"></i>
+                        <span>Elegir Video Ahora</span>
+                        <input type="file" accept="video/*" class="hidden" onchange="cargarVideoLocal(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pie de plano técnico -->
+            <div class="mt-4 flex flex-wrap items-center justify-between text-xs font-mono-tech text-sky-400/80 gap-2">
+                <span>ESTADO: <span id="videoStatus" class="text-amber-300">ESPERANDO ARCHIVO DE VIDEO</span></span>
+                <span>FORMATO COMPATIBLE: MP4, MOV, WEBM</span>
+            </div>
+        </section>
+
+        <!-- 2. CARTA ROMÁNTICA DE INGENIERÍA CIVIL -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Columna de Especificaciones Técnicas del Amor -->
+            <div class="lg:col-span-5 blueprint-card corner-marks rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-amber-400 font-mono-tech text-xs uppercase tracking-wider mb-2">
+                        <i data-lucide="ruler" class="w-4 h-4"></i>
+                        <span>PLANO 02 // CÁLCULO ESTRUCTURAL</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Especificaciones de Nuestro Amor</h3>
+
+                    <div class="space-y-4 font-mono-tech text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-sky-500/20 flex justify-between items-center">
+                            <span class="text-sky-300">CIMENTACIÓN:</span>
+                            <span class="text-amber-300 font-semibold">Un amor puro y felicidad</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-sky-500/20 flex justify-between items-center">
+                            <span class="text-sky-300">RESISTENCIA (f'c):</span>
+                            <span class="text-amber-300 font-semibold">familia a toda prueba</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-sky-500/20 flex justify-between items-center">
+                            <span class="text-sky-300">ESTRUCTURA:</span>
+                            <span class="text-amber-300 font-semibold">Risas, Apoyo y diversión</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-sky-500/20 flex justify-between items-center">
+                            <span class="text-sky-300">VIDA ÚTIL ESTIMADA:</span>
+                            <span class="text-emerald-400 font-semibold">Para Toda la Eternidad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sello de aprobación -->
+                <div class="mt-8 pt-4 border-t border-sky-500/20 flex items-center justify-between">
+                    <div class="text-xs font-mono-tech text-sky-300/70">
+                        <div>APROBADO POR:</div>
+                        <div id="displayFirma" class="text-white font-bold text-sm mt-0.5">Quien más te ama Rene ❤️</div>
+                    </div>
+                    <div class="px-3 py-1.5 border-2 border-emerald-400/70 rounded-lg text-emerald-400 font-mono-tech text-xs font-bold tracking-widest uppercase -rotate-3">
+                        OBRA APROBADA
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna de Carta Emotiva -->
+            <div class="lg:col-span-7 blueprint-card corner-marks rounded-2xl p-6 sm:p-10 flex flex-col justify-center relative overflow-hidden">
+                <!-- Icono de fondo decorativo -->
+                <i data-lucide="hard-hat" class="w-40 h-40 text-sky-400/5 absolute -bottom-6 -right-6 pointer-events-none"></i>
+
+                <div class="flex items-center gap-2 text-amber-400 font-mono-tech text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="heart" class="w-4 h-4 fill-amber-400"></i>
+                    <span>MEMORIA DESCRIPTIVA DEL CORAZÓN</span>
+                </div>
+
+                <h3 class="font-serif-romantic italic text-2xl sm:text-3xl text-amber-300 mb-5">
+                    "Construyendo el mejor proyecto de mi vida: tú y yo"
+                </h3>
+
+                <div class="space-y-4 text-sky-100/90 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        Hoy celebro tu vocación, tu esfuerzo incansable y esa mente brillante capaz de transformar líneas en un plano en obras reales que mejoran el mundo.
+                    </p>
+                    <p>
+                        Admiro profundamente tu dedicación, cada desvelo, cada cálculo exacto y la pasión con la que enfrentas cada reto en obra y en la vida. Pero sobre todo, admiro la obra maestra que hemos construido juntos: nuestro amor.
+                    </p>
+                    <p class="font-medium text-white">
+                        ¡Feliz Día del Ingeniero Civil, amor mío! Que nunca te falten sueños por edificar, metas por alcanzar y mi mano para acompañarte en cada paso.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALERÍA INTERACTIVA DE FOTOS -->
+        <section id="seccion-galeria" class="blueprint-card corner-marks rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-sky-500/20 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 text-amber-400 font-mono-tech text-xs uppercase tracking-wider mb-1">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>PLANO 03 // REGISTRO FOTOGRÁFICO DE LA FELICIDAD</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Nuestros Momentos Construidos</h2>
+                </div>
+
+               
+
+            <!-- Grid de Fotos (Se llena dinámicamente con JS) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Las tarjetas de fotos se insertan aquí mediante JavaScript -->
+                <img src="fo1.jpg" />
+                <img src="fo2.jpg" />
+                <img src="fo4.jpg" />
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         PIE DE PÁGINA (CAJETÍN TÉCNICO DE PLANO)
+         ========================================================================== -->
+    <footer class="bg-slate-950/90 border-t border-sky-500/30 py-8 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 border border-sky-500/30 rounded-xl p-4 font-mono-tech text-xs text-sky-300">
+            <div class="border-b md:border-b-0 md:border-r border-sky-500/30 pb-3 md:pb-0 md:pr-4">
+                <span class="text-sky-500 block">PROYECTO:</span>
+                <span class="text-white font-bold text-sm">FELIZ DÍA DEL INGENIERO CIVIL</span>
+            </div>
+            <div class="border-b md:border-b-0 md:border-r border-sky-500/30 pb-3 md:pb-0 md:pr-4">
+                <span class="text-sky-500 block">DISEÑADO CON AMOR POR:</span>
+                <span id="footerFirma" class="text-amber-300 font-bold text-sm">Tu pareja Rene</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-sky-500 block">REVISIÓN:</span>
+                    <span class="text-white font-bold">FINAL - EDICIÓN ESPECIAL</span>
+                </div>
+                <button onclick="lanzarCelebracion()" class="p-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-400/40 transition cursor-pointer" title="Lanzar confeti">
+                    <i data-lucide="party-popper" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODAL PARA VER FOTOS EN GRANDE (LIGHTBOX)
+         ========================================================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="cerrarLightbox()">
+        <div class="relative max-w-4xl w-full blueprint-card rounded-2xl p-3 sm:p-4" onclick="event.stopPropagation()">
+            <button onclick="cerrarLightbox()" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center shadow-lg hover:bg-amber-400 transition cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Recuerdo" class="w-full max-h-[75vh] object-contain rounded-xl bg-black">
+            <div class="mt-3 flex items-center justify-between px-2">
+                <p id="lightboxCaption" class="text-amber-300 font-medium text-sm sm:text-base"></p>
+                <span class="font-mono-tech text-xs text-sky-400">ARCHIVO FOTOGRÁFICO</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL PARA PERSONALIZAR NOMBRES
+         ========================================================================== -->
+    <div id="modalNombres" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="blueprint-card corner-marks rounded-2xl max-w-md w-full p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="pen-tool" class="w-5 h-5 text-amber-400"></i>
+                    <span>Personalizar Dedicatoria</span>
+                </h3>
+                <button onclick="cerrarModalNombres()" class="text-sky-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-mono-tech text-sky-300 mb-1.5">NOMBRE O APODO DE TU PAREJA:</label>
+                    <input type="text" id="inputNombrePareja" placeholder="Ej: Ing. Carlos / Mi Amor" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-sky-500/40 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-mono-tech text-sky-300 mb-1.5">TU FIRMA:</label>
+                    <input type="text" id="inputTuFirma" placeholder="Ej: Con amor, Ana" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-sky-500/40 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <button onclick="guardarNombres()" class="w-full btn-safety py-3 rounded-xl text-slate-950 font-bold text-sm cursor-pointer mt-2">
+                    Aplicar Cambios al Plano
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificación elegante (reemplaza alert) -->
+    <div id="toastNotificacion" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 border border-amber-400/60 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+        <span id="toastMensaje" class="text-sm font-medium">¡Actualizado con éxito!</span>
+    </div>
+
+    <!-- ==========================================================================
+         LÓGICA JAVASCRIPT INTERACTIVA
+         ========================================================================== -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        /**
+         * DATOS INICIALES DE LA GALERÍA
+         * Puedes reemplazar las URLs de 'url' por las rutas locales de tus fotos (ej: 'fotos/foto1.jpg')
+         * o subirlas directamente usando el botón "Subir Nuestras Fotos" en la página.
+         */
+        let fotosGaleria = [
+            {
+                url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
+                titulo: "Cimiento N° 01: Tu Pasión y Esfuerzo",
+                descripcion: "Admiro cada meta que te propones y cómo construyes tus sueños."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80",
+                titulo: "Cimiento N° 02: Grandes Proyectos",
+                descripcion: "De todos tus proyectos, el más bonito es la vida que creamos juntos."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=800&q=80",
+                titulo: "Cimiento N° 03: Nuestro Futuro",
+                descripcion: "Listos para seguir edificando recuerdos inolvidables lado a lado."
+            }
+        ];
+
+        // Renderizar la galería al cargar la página
+        function renderizarGaleria() {
+            const grid = document.getElementById('galeriaGrid');
+            grid.innerHTML = '';
+
+            fotosGaleria.forEach((foto, index) => {
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-xl overflow-hidden bg-slate-950 border border-sky-400/30 shadow-lg flex flex-col transition hover:border-amber-400/70';
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="abrirLightbox(${index})">
+                        <img src="${foto.url}" alt="${foto.titulo}" 
+                             onerror="this.src='https://placehold.co/600x450/07192f/38bdf8?text=Nuestro+Recuerdo+${index + 1}'"
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-slate-950/80 border border-sky-400/40 font-mono-tech text-[10px] text-amber-300">
+                            FIG. 0${index + 1}
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-lg bg-amber-500/90 text-slate-950 opacity-0 group-hover:opacity-100 transition">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-white text-base mb-1">${foto.titulo}</h4>
+                            <p class="text-xs sm:text-sm text-sky-200/80 leading-relaxed">${foto.descripcion}</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Cargar video seleccionado por el usuario desde su dispositivo
+        function cargarVideoLocal(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const videoURL = URL.createObjectURL(file);
+            const videoPlayer = document.getElementById('videoPlayer');
+            const placeholder = document.getElementById('videoPlaceholder');
+            const status = document.getElementById('videoStatus');
+
+            videoPlayer.src = videoURL;
+            videoPlayer.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            status.textContent = `CARGADO: ${file.name.toUpperCase()}`;
+
+            mostrarToast('¡Video sorpresa cargado! Dale Play para disfrutar.');
+            lanzarCelebracion();
+        }
+
+        // Cargar múltiples fotos seleccionadas por el usuario
+        let fotosPersonalizadasCargadas = false;
+        function cargarFotosLocales(event) {
+            const files = Array.from(event.target.files);
+            if (files.length === 0) return;
+
+            // Si es la primera vez que sube sus propias fotos, reemplazamos las de ejemplo
+            if (!fotosPersonalizadasCargadas) {
+                fotosGaleria = [];
+                fotosPersonalizadasCargadas = true;
+            }
+
+            const frasesRomanticas = [
+                "Cada momento contigo es mi estructura favorita.",
+                "Contigo los cimientos de mi felicidad son eternos.",
+                "El mejor ingeniero civil y el dueño de mi corazón.",
+                "Construyendo sueños y sonrisas a tu lado.",
+                "Nuestra historia es la obra más perfecta.",
+                "Gracias por ser mi apoyo y mi inspiración."
+            ];
+
+            files.forEach((file, idx) => {
+                const imgURL = URL.createObjectURL(file);
+                const frase = frasesRomanticas[(fotosGaleria.length + idx) % frasesRomanticas.length];
+                fotosGaleria.push({
+                    url: imgURL,
+                    titulo: `Recuerdo Especial #${fotosGaleria.length + 1}`,
+                    descripcion: frase
+                });
+            });
+
+            renderizarGaleria();
+            mostrarToast(`¡Se agregaron ${files.length} foto(s) a la galería!`);
+            document.getElementById('seccion-galeria').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Funciones del Lightbox (ver foto ampliada)
+        function abrirLightbox(index) {
+            const foto = fotosGaleria[index];
+            const modal = document.getElementById('lightboxModal');
+            document.getElementById('lightboxImg').src = foto.url;
+            document.getElementById('lightboxCaption').textContent = `${foto.titulo} — ${foto.descripcion}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cerrarLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Modal de personalización de nombres
+        function abrirModalNombres() {
+            const modal = document.getElementById('modalNombres');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cerrarModalNombres() {
+            const modal = document.getElementById('modalNombres');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function guardarNombres() {
+            const nombrePareja = document.getElementById('inputNombrePareja').value.trim();
+            const tuFirma = document.getElementById('inputTuFirma').value.trim();
+
+            if (nombrePareja) {
+                document.getElementById('displayNombrePareja').textContent = nombrePareja;
+            }
+            if (tuFirma) {
+                document.getElementById('displayFirma').textContent = tuFirma;
+                document.getElementById('footerFirma').textContent = tuFirma;
+            }
+
+            cerrarModalNombres();
+            mostrarToast('¡Dedicatoria actualizada en el plano!');
+            lanzarCelebracion();
+        }
+
+        // Animación de confeti dorado y azul blueprint
+        function lanzarCelebracion() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#f59e0b', '#fbbf24', '#38bdf8', '#ffffff', '#ef4444']
+                });
+            }
+            mostrarToast('¡Feliz Día del Ingeniero Civil! 🎉👷‍♂️❤️');
+        }
+
+        // Notificación tipo Toast
+        let toastTimeout;
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toastNotificacion');
+            document.getElementById('toastMensaje').textContent = mensaje;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Inicialización al cargar la ventana
+        window.addEventListener('DOMContentLoaded', () => {
+            renderizarGaleria();
+            // Pequeño confeti de bienvenida tras 800ms
+            setTimeout(() => {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 50,
+                        spread: 60,
+                        origin: { y: 0.5 },
+                        colors: ['#f59e0b', '#38bdf8', '#ffffff']
+                    });
+                }
+            }, 800);
+        });
+    </script>
+</body>
+</html>
